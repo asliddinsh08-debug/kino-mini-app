@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#111114">
+<title>Kino — Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#111114;--panel:#1b1b20;--muted:#92929d;--yellow:#ffcc00;--white:#f7f7f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:18px 16px 12px;position:sticky;top:0;background:rgba(17,17,20,.96);z-index:5;backdrop-filter:blur(14px)}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:36px;height:36px;border-radius:50%;background:#303038;display:grid;place-items:center}
+.search{margin-top:16px;background:#24242b;border-radius:13px;padding:13px 14px;color:#a6a6b0;display:flex;gap:10px;font-size:14px}
+main{padding:8px 16px 92px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}.section-head h2{font-size:19px;margin:0}.more{color:var(--yellow);font-size:13px}
+.hero{height:190px;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:end;overflow:hidden;position:relative;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.12)),linear-gradient(135deg,#3b2831,#b04b35 52%,#19191e)}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 24%,rgba(255,204,0,.22),transparent 30%);pointer-events:none}
+.tag{font-size:10px;letter-spacing:1.5px;color:var(--yellow);font-weight:800;z-index:1}.hero h1{font-size:25px;line-height:1.05;margin:8px 0;max-width:230px;z-index:1}.hero p{margin:0;color:#ddd;font-size:12px;z-index:1}
+.pills{display:flex;gap:8px;overflow:auto;padding:2px 0 5px;scrollbar-width:none}.pill{white-space:nowrap;padding:9px 14px;border-radius:20px;background:#24242b;color:#ddd;font-size:12px}.pill.active{background:var(--yellow);color:#171717;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.movie{min-width:0}.poster{height:190px;border-radius:13px;position:relative;overflow:hidden;display:flex;align-items:end;padding:10px;background:linear-gradient(145deg,#26394a,#b77b45 55%,#19191e)}.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 70%)}.poster.alt1{background:linear-gradient(145deg,#26304e,#7b4d68 55%,#17171d)}.poster.alt2{background:linear-gradient(145deg,#344333,#a18a4d 55%,#17171d)}.poster.alt3{background:linear-gradient(145deg,#42303a,#bd593b 55%,#17171d)}.poster b{z-index:1;font-size:12px;letter-spacing:1px;text-transform:uppercase}.rating{position:absolute;top:9px;left:9px;background:var(--yellow);color:#111;padding:4px 6px;border-radius:6px;font-size:11px;font-weight:900;z-index:2}.movie h3{font-size:14px;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:11px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(25,25,30,.97);border-top:1px solid #2d2d34;display:flex;justify-content:space-around;padding:11px 6px calc(11px + env(safe-area-inset-bottom));z-index:10}nav button{background:none;border:0;color:#9999a4;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}nav button strong{font-size:18px;font-weight:500}nav button.active{color:var(--yellow)}
+.note{color:#777783;font-size:11px;text-align:center;margin:22px 0 0}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">KINO<span>+</span></div><div class="avatar">👤</div></div><div class="search">⌕ <span>Film yoki serial qidirish</span></div></header>
+<main>
+<div class="hero"><div class="tag">BUGUN TAVSIYA QILAMIZ</div><h1>Kino olamiga xush kelibsiz</h1><p>Sevimli filmlaringizni bir joyda kashf qiling</p></div>
+<div class="section-head"><h2>Kategoriyalar</h2><span class="more">Barchasi</span></div>
+<div class="pills"><div class="pill active">Hammasi</div><div class="pill">Jangari</div><div class="pill">Drama</div><div class="pill">Komediya</div><div class="pill">Fantastika</div><div class="pill">Multfilm</div></div>
+<div class="section-head"><h2>Ommabop filmlar</h2><span class="more">Ko‘proq →</span></div>
+<div class="grid">
+<article class="movie"><div class="poster"><span class="rating">★ 8.7</span><b>Movie One</b></div><h3>Ommabop film</h3><div class="meta">2024 · Sarguzasht</div></article>
+<article class="movie"><div class="poster alt1"><span class="rating">★ 8.4</span><b>Movie Two</b></div><h3>Sirli voqea</h3><div class="meta">2023 · Drama</div></article>
+<article class="movie"><div class="poster alt2"><span class="rating">★ 8.1</span><b>Movie Three</b></div><h3>So‘nggi manzil</h3><div class="meta">2022 · Jangari</div></article>
+<article class="movie"><div class="poster alt3"><span class="rating">★ 7.9</span><b>Movie Four</b></div><h3>Yangi boshlanish</h3><div class="meta">2025 · Komediya</div></article>
+</div>
+<p class="note">KINO+ · Sizning kino makoningiz</p>
+</main>
+<nav><button class="active"><strong>⌂</strong>Bosh sahifa</button><button><strong>⌕</strong>Qidiruv</button><button><strong>▣</strong>Katalog</button><button><strong>♡</strong>Sevimlilar</button><button><strong>☻</strong>Profil</button></nav>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#111114');tg.setBackgroundColor('#111114')}catch(e){}}
+document.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>{document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));p.classList.add('active')}));
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}));
+</script>
+</body></html>
